@@ -16,6 +16,7 @@ repos:
       - id: codespell
         args:
           - -L AKS
+          - -L compleat
   - repo: local
     hooks:
       - id: generate-snippets-readme

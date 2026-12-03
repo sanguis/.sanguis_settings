@@ -130,7 +130,7 @@ f_edit() {
   local _USAGE="Usage :  f_edit  [options] [--] {files to edit}
 
 Options:
--r|reload     Relaod zshrc after editing
+-r|reload     Reload zshrc after editing
 -g|open       Open Vim in GUI mode (detached from shell)
 -h|help       Display this message
 -a|commit-all add the --all flag to the git commit after file edit
@@ -203,7 +203,7 @@ alias vi="vim -Og --servername VIM4" #open vi in gvim, always vertically split t
 alias zshrc_user_edit="f_edit -r $HOME/.local_configs/.zshrc_user"
 
 #local_config stuff
-#.local_config is a locally created .git repo that allows for one to keep grach onf changes on sensitive files like ssh config or AWS credentails.
+#.local_config is a locally created .git repo that allows for one to keep grach of changes on sensitive files like ssh config or AWS credentials.
 move_to_local_config() {
 local _USAGE="Usage : move_to_local_config  [- flags] [--] move_to_local_config FILENAME SYMLINK_FILE (optional)
   Moves a file to local configs, addts it to version control and creates a symlink.
@@ -415,3 +415,8 @@ complete -o nospace -C /opt/homebrew/bin/vault vault
 
 # if op is installed then load completion
 [[ -f /opt/homebrew/bin/op ]] && eval "$(op completion zsh)"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/joshb/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
