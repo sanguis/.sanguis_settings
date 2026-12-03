@@ -70,10 +70,14 @@ aws_profile() {
   #aws-id
 }
 _aws_profile() {
-# TODO: Figure out partial completion
-  local profiles=($(aws configure list-profiles))
+  local -a profiles
+  profiles=(${(f)"$(aws configure list-profiles 2>/dev/null)"})
   [[ ${DEBUG} ]] && echo -e "\033[34;1m[DEBUG]\033[0m ${profiles}"
-  compadd ${profiles}
+  if (( ${#PREFIX} >= 3 )); then
+    PREFIX="(#i)*${(b)PREFIX}"
+    compstate[pattern_match]='*'
+  fi
+  compadd -a profiles
 }
 compdef _aws_profile aws_profile
 
