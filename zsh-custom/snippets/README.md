@@ -339,7 +339,8 @@ kubectl aliases and generic object helpers, krew PATH setup, a base64 decoder, a
 - `kg1p` — list OnePassword items with status columns
 
 ## Functions
-- `64d <string>` — base64 decode a string
+- `64d <base64_string>` — Decode a base64 String. Will not have record of use in zsh history.
+- `_64d_no_history` — keep 64d invocations out of shell history: the argument is usually a secret
 - `k_all <action> <object_type>` — run an action on all objects of a type (has completion)
 - `_k_all`
 - `ko <action> <object_type> <object_name>`

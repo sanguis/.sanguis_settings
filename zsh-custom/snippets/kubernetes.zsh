@@ -20,9 +20,21 @@ if [[ -d '$HOME/.krew' ]]; then
 fi
 
 
+# decode a base64 string (usually a secret value)
 64d() {
+  local USAGE="Decode a base64 String. Will not have record of use in zsh history.
+  Usage: 64d <base64_string>"
   echo $1 | base64 --decode
 }
+
+# keep 64d invocations out of shell history: the argument is usually a secret
+_64d_no_history() {
+  setopt localoptions extendedglob
+  [[ ${1%%$'\n'} == (#s)[[:space:]]#64d(|[[:space:]]*) ]] && return 1
+  return 0
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook zshaddhistory _64d_no_history
 
 # returns all names of the type of obkect passed as second argument#
 # prefirms the action passed as first argument on all objects of that type
