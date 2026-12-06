@@ -18,6 +18,9 @@ export _LOCAL_CONFIG_FILES_REPO=$HOME/.local_configs
 export ZSH=$_DOT_FILES_REPO/oh-my-zsh
 export ZSH_CUSTOM=$_DOT_FILES_REPO/zsh-custom
 
+## CD here and pull from git
+alias sanguis_settings="cd $_DOT_FILES_REPO && git pull"
+
 ## Don't ask just update.
 export DISABLE_UPDATE_PROMPT=true
 export UPDATE_ZSH_DAYS=13
